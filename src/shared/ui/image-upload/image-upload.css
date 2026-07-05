@@ -1,0 +1,25 @@
+#image-upload-popup {
+}
+
+.image-upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.image-upload-content button {
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 9999px;
+  color: var(--clr-primary-500);
+  background-color: var(--clr-primary-100);
+}
+
+.image-upload-content button svg {
+  width: 3rem;
+  height: 3rem;
+}

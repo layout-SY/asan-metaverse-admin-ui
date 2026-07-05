@@ -1,0 +1,44 @@
+.category-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* 이중 선택자: 전역 :where(span) 등과 겹쳐도 토큰이 확실히 적용되도록 */
+.category-badge.category-badge--purple,
+.category-badge[data-color="purple"] {
+  color: #5b21b6;
+  background: #f5f3ff;
+  border-color: #c4b5fd;
+}
+
+/* BUSINESS: 이전 팔레트는 배경이 거의 흰색에 가까워 “색 없음”으로 보이기 쉬움 */
+.category-badge.category-badge--gray,
+.category-badge[data-color="gray"] {
+  color: #1f2937;
+  background: #e8edf3;
+  border-color: #94a3b8;
+}
+
+.category-badge.category-badge--green,
+.category-badge[data-color="green"] {
+  color: #166534;
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+
+.category-badge.category-badge--blue,
+.category-badge[data-color="blue"] {
+  color: #1e40af;
+  background: #eff6ff;
+  border-color: #93c5fd;
+}

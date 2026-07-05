@@ -1,0 +1,121 @@
+.relative {
+  position: relative;
+}
+
+.mr-auto {
+  margin-right: auto;
+}
+
+.ml-auto {
+  margin-left: auto;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.p-2 {
+  padding: 2rem;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-1 {
+  flex: 1 1 0;
+}
+
+.flex-2 {
+  flex: 2 1 0;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.gap-1_2 {
+  gap: 0.5rem;
+}
+
+.gap-1 {
+  gap: 1rem;
+}
+
+.gap-2 {
+  gap: 2rem;
+}
+
+.text-left {
+  text-align: left !important;
+}
+
+.text-right {
+  text-align: right !important;
+}
+
+.cursor-default {
+  cursor: default;
+}
+
+.primary-500 {
+  color: var(--clr-primary-500);
+}
+
+.success-500 {
+  color: var(--clr-success-500);
+}
+
+.info-500 {
+  color: var(--clr-info-500);
+}
+
+.warn-500 {
+  color: var(--clr-warn-500);
+}
+
+.error-500 {
+  color: var(--clr-red-500);
+}
+
+.ellipsis {
+  width: 100%;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.required:after {
+  content: "*";
+  margin-left: 0.25rem;
+  color: var(--clr-red-500);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}

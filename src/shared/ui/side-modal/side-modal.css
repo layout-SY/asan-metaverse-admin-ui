@@ -1,0 +1,220 @@
+dialog.modal {
+  --animation-duration: 450ms;
+
+  position: fixed;
+  top: 3rem;
+  right: 0;
+  height: calc(100% - 3rem);
+  width: min(640px, 100%);
+
+  z-index: var(--z-modal-component);
+  background-color: white;
+  border: none;
+  padding: 0;
+  margin: 0;
+  transform: translate3d(100vw, 0, 0);
+
+  /* 자식(.modal-content 등)이 flex 항목이 되도록 — grid/블록 혼선 시 하단 flex-shrink 무효 방지 */
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.modal.active {
+  animation: slideInFromRight var(--animation-duration) cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translate3d(100vw, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(100vw - 100%), 0, 0);
+  }
+}
+
+dialog.modal.closing {
+  animation: slideOutFromRight var(--animation-duration) cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideOutFromRight {
+  from {
+    transform: translate3d(calc(100vw - 100%), 0, 0);
+  }
+  to {
+    transform: translate3d(100vw, 0, 0);
+  }
+}
+
+.modal::backdrop {
+  background: #1f1f1f1f;
+}
+
+.modal-resizer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1rem;
+  cursor: ew-resize;
+  z-index: 10;
+  touch-action: none;
+  user-select: none;
+
+  /* display: flex; */
+  justify-content: center;
+  align-items: center;
+
+  color: var(--clr-gray-500);
+  transition: all 150ms ease;
+}
+
+.modal-resizer:hover {
+  box-shadow: rgba(0, 0, 0, 0.075) 0px 10px 25px;
+}
+
+.modal-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  overflow-y: auto;
+}
+
+.modal-content > form {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-content .modal-actions {
+  width: 100%;
+  display: flex;
+  justify-content: right;
+  gap: 1rem;
+}
+
+.modal-content h2 {
+  padding-bottom: 0.25rem;
+  border-bottom: 4px solid var(--clr-primary-300);
+}
+
+.modal-content .modal-item {
+  min-height: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.modal-content .modal-item-content {
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+}
+
+.modal-content .modal-button {
+  min-width: 150px;
+}
+
+.modal-content .modal-main-image-container {
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  & > button.image-add-button {
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--clr-primary-300);
+    border: 1px solid var(--clr-primary-300);
+  }
+
+  & > button.image-add-button:disabled {
+    color: 1px solid var(--clr-gray-300);
+    border: 1px solid var(--clr-gray-300);
+  }
+
+  & .image {
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--clr-gray-300);
+    border: 1px solid var(--clr-gray-300);
+  }
+
+  & .image > img {
+    padding: 25px;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  & > button.image-rm-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    color: var(--clr-white);
+    background-color: var(--clr-gray-300);
+    border: 3px solid var(--clr-gray-300);
+    border-radius: 9999px;
+
+    transform: translate(50%, -50%);
+  }
+}
+
+.modal-content .modal-images-container {
+  position: relative;
+}
+
+.modal-content .modal-images {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  overflow-y: visible;
+  overflow-x: auto;
+}
+
+.modal-content .modal-images > * {
+  flex-shrink: 0;
+}
+
+.modal-content .modal-images > .modal-image-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid #696969;
+  overflow: visible;
+}
+
+.modal-content .modal-images > .modal-image-container > img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}

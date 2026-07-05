@@ -1,0 +1,31 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pagination > button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--clr-gray-500);
+  background-color: transparent;
+  border-radius: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  cursor: pointer;
+}
+
+.pagination > button:disabled {
+  cursor: default;
+  color: var(--clr-gray-300);
+}
+
+.pagination > button:hover:not([disabled]),
+.pagination > button.active {
+  font-weight: 500;
+  color: var(--clr-black);
+  border: 1px solid var(--clr-black);
+}

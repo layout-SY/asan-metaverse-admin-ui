@@ -1,0 +1,30 @@
+.text-area-component {
+  min-width: 100%;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  color: var(--clr-font);
+
+  border: solid 1px var(--clr-gray-100);
+  border-radius: 0.25rem;
+  background-color: transparent;
+  transition: min-height 200ms ease-in-out;
+
+  resize: none;
+
+  &:focus {
+    min-height: 8.5rem;
+    outline: none;
+    box-shadow: 0px 0px 4px var(--clr-primary-500);
+  }
+
+  &:disabled {
+    cursor: default;
+    background-color: var(--clr-gray-100);
+  }
+
+  scrollbar-width: thin;
+  &::-webkit-scrollbar {
+    width: 0.5rem;
+  }
+}

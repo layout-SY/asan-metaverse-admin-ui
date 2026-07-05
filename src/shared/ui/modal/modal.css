@@ -1,0 +1,70 @@
+dialog.custom-modal::backdrop {
+  background: #1f1f1f1f;
+}
+
+dialog.custom-modal {
+  /* custom */
+  background-color: var(--clr-white);
+
+  width: min(1280px, calc(100% - 2rem));
+  z-index: var(--z-modal-component);
+
+  margin: auto;
+  animation: CustomModalSlideInFromBottom 150ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+dialog.custom-modal.active {
+  animation: CustomModalSlideInFromBottom 150ms cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+dialog.custom-modal.closing {
+  animation: CustomModalSlideOutToBottom 150ms cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes CustomModalSlideInFromBottom {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes CustomModalSlideOutToBottom {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-modal,
+  .custom-modal.active,
+  .custom-modal.closing,
+  .custom-modal::backdrop {
+    animation: none;
+  }
+}
+
+.custom-modal-col-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.custom-modal-row-content {
+  display: flex;
+  gap: 1rem;
+}
+
+.custom-modal-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}

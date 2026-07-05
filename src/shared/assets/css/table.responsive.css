@@ -1,0 +1,13 @@
+@media screen and (min-width: 0px) {
+  .table-filters > div {
+    width: 100%;
+    flex-direction: column;
+  }
+}
+
+@media screen and (min-width: 1080px) {
+  .table-filters > div {
+    width: unset;
+    flex-direction: row;
+  }
+}

@@ -1,0 +1,40 @@
+@media screen and (min-width: 0px) {
+  #nav {
+    position: fixed;
+    top: 3rem;
+
+    width: min(360px, calc(100% - 1.5rem));
+    height: calc(100vh - 3rem);
+  }
+
+  #nav.closed {
+    left: -4.5rem;
+    width: 5rem;
+  }
+
+  .nav-toggle {
+    position: absolute;
+    right: 0;
+    bottom: 3rem;
+  }
+}
+
+@media screen and (min-width: 1080px) {
+  #nav {
+    position: sticky;
+    top: 0;
+
+    width: 360px;
+    height: calc(100vh - 3rem);
+  }
+
+  #nav.closed {
+    left: 0rem;
+    width: 5rem;
+  }
+
+  .nav-toggle {
+    bottom: unset;
+    top: 2rem;
+  }
+}

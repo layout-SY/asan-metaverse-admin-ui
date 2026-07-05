@@ -1,0 +1,163 @@
+/* ============================================================
+   table — 공용 테이블 컴포넌트
+   ============================================================ */
+
+.table {
+  --table-secondary-sticky-right: 3.75rem;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* ── 테이블 섹션 ─────────────────────────────────────────── */
+.table__section {
+  position: relative;
+  width: 100%;
+}
+
+.table__th .col-number {
+  text-align: center;
+}
+
+/* ── 스크롤 래퍼 ─────────────────────────────────────────── */
+.table__wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+/* ── 테이블 본체 ─────────────────────────────────────────── */
+.table__content {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: auto;
+}
+
+/* ── 헤더 행 ─────────────────────────────────────────────── */
+.table__head-row {
+  background-color: #f4f5f7;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table__th {
+  padding: 8px 10px;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.table__th.is-sticky-right {
+  position: sticky;
+  right: 0;
+  z-index: 3;
+  background-color: #f4f5f7;
+  box-shadow: -1px 0 0 #e5e7eb;
+}
+
+.table__th.is-sticky-right-secondary {
+  right: var(--table-secondary-sticky-right);
+  z-index: 4;
+}
+
+.table__th-text {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.02em;
+}
+
+/* ── 데이터 행 ───────────────────────────────────────────── */
+.table__row {
+  border-bottom: 1px solid #f0f1f3;
+  transition: background-color 0.12s ease;
+}
+
+.table__row:last-child {
+  border-bottom: none;
+}
+
+.table__row:hover {
+  background-color: #f9fafb;
+}
+
+/* ── 데이터 셀 ───────────────────────────────────────────── */
+.table__td {
+  padding: 8px 10px;
+  color: #111827;
+  font-size: 13px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table__th.col-proposal-title,
+.table__td.col-proposal-title,
+.table__th.col-discuss-post-title,
+.table__td.col-discuss-post-title,
+.table__th.col-proposal-audit-title,
+.table__td.col-proposal-audit-title,
+.table__th.col-dao-comment-content,
+.table__td.col-dao-comment-content,
+.table__th.col-discuss-post-proposal,
+.table__td.col-discuss-post-proposal {
+  text-align: left;
+}
+
+.table__td.col-proposal-author:has(.author-badge),
+.table__td.col-discuss-post-author:has(.author-badge),
+.table__td.col-proposal-audit-author:has(.author-badge),
+.table__td.col-dao-comment-author:has(.author-badge) {
+  text-align: left;
+}
+
+.table__td.is-sticky-right {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background-color: #ffffff;
+  box-shadow: -1px 0 0 #e5e7eb;
+}
+
+.table__td.is-sticky-right-secondary {
+  right: var(--table-secondary-sticky-right);
+  z-index: 3;
+}
+
+.table__td.is-id-column .ellipsis {
+  opacity: 0.5;
+}
+
+.table__th.is-open-detail-action-column,
+.table__td.is-open-detail-action-column {
+  text-align: center;
+}
+
+.table__td.is-open-detail-action-column {
+  background-color: #f8fbff;
+}
+
+.table__row:hover .table__td.is-open-detail-action-column {
+  background-color: #eef4ff;
+}
+
+.table__td.is-open-detail-action-column .open-detail-action-cell {
+  margin: 0 auto;
+}
+
+.table__row:hover .table__td.is-sticky-right {
+  background-color: #f9fafb;
+}
+
+.table__th.col-number,
+.table__td.col-number {
+  /* 과거 20px 고정은 헤더·두 자리 index에서 옆 열 침범 유발 → 최소 폭 보장 */
+  width: 50px;
+  max-width: 50px;
+  padding: 5px 6px;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0.3;
+}

@@ -1,0 +1,243 @@
+@import url("./_default.css");
+@import url("./_responsive.css");
+@import url("./_utilities.css");
+@import url("./_variables.css");
+@import url("./_react-quill.css");
+
+@import url("./table.css");
+@import url("./table.responsive.css");
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&display=swap");
+
+:root {
+  font-family: "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Roboto", sans-serif;
+}
+
+html {
+  color: var(--clr-font);
+  background-color: var(--clr-background);
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden auto;
+}
+
+#root {
+  width: inherit;
+  height: inherit;
+
+  display: flex;
+  flex-direction: column;
+}
+
+:where(h1) {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+:where(h2) {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+:where(h3) {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+:where(p) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:where(span) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:where(small) {
+  font-size: 0.875rem;
+  font-weight: inherit;
+}
+
+:where(b) {
+  font-size: inherit;
+  font-weight: bold;
+}
+
+:where(u) {
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+}
+
+:where(s) {
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: line-through;
+}
+
+:where(svg) {
+  min-width: 1rem;
+  width: 1rem;
+  min-height: 1rem;
+  height: 1rem;
+}
+
+.spacer {
+  display: block;
+  height: 80px;
+}
+
+.vline {
+  display: block;
+  height: 1rem;
+  width: 1px;
+  background-color: var(--clr-gray-300);
+}
+
+.is-loading-pulse {
+  display: inline-block;
+  width: 100%;
+  height: 1.5rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #e0e0e0 0%, #f5f5f5 50%, #e0e0e0 100%);
+  background-size: 200% 100%;
+  animation: pulse 5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.content {
+  flex: 1 1 0%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.page-actions,
+.page-filters,
+.item-container-content {
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+}
+
+.page-actions .left {
+  flex-wrap: wrap;
+}
+
+.item-container {
+  min-height: 2.25rem;
+}
+
+.summary-wrapper {
+  position: relative;
+  width: min(640px, 100%);
+  overflow-x: auto;
+
+  background-color: var(--clr-white);
+  border-radius: 0.25rem;
+  box-shadow: rgba(0, 0, 0, 0.075) 0px 10px 25px;
+
+  /* fade in */
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.summary-content {
+  position: relative;
+  padding: 1rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.summary-content::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.25rem;
+  height: 100%;
+  background-color: var(--clr-primary-300);
+  border-top-left-radius: 0.25rem;
+  border-bottom-left-radius: 0.25rem;
+}
+
+.summary-content > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.summary-content > ul > li > div {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.summary-content > ul > li > div > span {
+  flex: 1;
+}
+
+.summary-content > ul > li.header {
+  height: 2px;
+  background: var(--clr-primary-100);
+}
+
+.summary-content > ul > li.footer {
+  height: 2px;
+  background: var(--clr-gray-50);
+}
+
+/* .work-in-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+
+  color: var(--clr-gray-300);
+
+  & svg {
+    width: 3rem;
+    height: 3rem;
+  }
+} */
+
+.left {
+  margin-right: auto;
+  display: flex;
+  gap: 1rem;
+}
+
+.right {
+  margin-left: auto;
+  display: flex;
+  gap: 1rem;
+}

@@ -1,0 +1,8 @@
+.loading-component {
+  z-index: var(--z-loading-component, 900);
+}
+
+.loading-component span {
+  border: 0.25rem solid var(--clr-primary-500);
+  border-bottom-color: transparent;
+}

@@ -1,0 +1,15 @@
+@media screen and (min-width: 0px) {
+  .custom-popup-content .popup-actions {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+}
+
+@media screen and (min-width: 1080px) {
+  .custom-popup-content .popup-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+}

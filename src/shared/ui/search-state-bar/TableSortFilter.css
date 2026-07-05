@@ -1,0 +1,79 @@
+.table-sort-filter {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 1rem;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+}
+
+/* ── 제목 ── */
+.table-sort-filter__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.01em;
+}
+
+/* ── 정렬 영역 ── */
+.table-sort-filter__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.table-sort-filter__sort-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* select를 숨기고 커스텀 버튼처럼 보이게 */
+.table-sort-filter__sort-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.table-sort-filter__sort-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 1.375rem 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.table-sort-filter__sort-select:focus {
+  outline: none;
+}
+
+.table-sort-filter__sort-arrow {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  color: #6b7280;
+}
+
+.table-sort-filter__sort-arrow > svg {
+  width: 15px;
+  height: 15px;
+}
+
+.table-sort-filter + .table .table__wrapper {
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}

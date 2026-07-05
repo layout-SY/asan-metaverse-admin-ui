@@ -1,0 +1,32 @@
+@media screen and (min-width: 0px) {
+  .modal-resizer {
+    display: none;
+  }
+  .modal-content > form {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media screen and (min-width: 720px) {
+  .modal-resizer {
+    display: flex;
+  }
+  .modal-content > form {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media screen and (min-width: 1080px) {
+  .modal-content > form {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}

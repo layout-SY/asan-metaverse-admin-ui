@@ -1,0 +1,79 @@
+:root {
+  --clr-primary-25: #f4f8ff;
+  --clr-primary-50: #e8f1fe;
+  --clr-primary-100: #d1e3fe;
+  --clr-primary-200: #a3c7fd;
+  --clr-primary-300: #76abfb;
+  --clr-primary-400: #488ffa;
+  --clr-primary-500: #1a73f9;
+  --clr-primary-600: #155cc7;
+  --clr-primary-700: #104595;
+
+  --clr-white: #ffffff;
+  --clr-gray-25: #f0f0f0;
+  --clr-gray-50: #e0e0e0;
+  --clr-gray-100: #dddddd;
+  --clr-gray-200: #dfe2e5;
+  --clr-gray-300: #aaaaaa;
+  --clr-gray-500: #666666;
+  --clr-gray-600: #525252;
+  --clr-gray-700: #3d3d3d;
+  --clr-gray-800: #292929;
+  --clr-gray-900: #141414;
+  --clr-black: #111111;
+  --clr-cool-gray-100: #f1f2f5;
+  --clr-cool-gray-200: #dfe1e5;
+  --clr-cool-gray-300: #a2a6ab;
+  --clr-cool-gray-500: #61666c;
+  --clr-cool-black: #03132a;
+
+  --clr-red-50: #fee8e6;
+  --clr-red-100: #fdd1cc;
+  --clr-red-200: #faa299;
+  --clr-red-300: #f87466;
+  --clr-red-400: #f54533;
+  --clr-red-500: #f31700;
+
+  --clr-info-100: #d9d9f6;
+  --clr-info-200: #b2b2ec;
+  --clr-info-500: #3f3fd0;
+
+  --clr-success-100: #dbf0e0;
+  --clr-success-200: #b6e2c1;
+  --clr-success-400: #6dc584;
+  --clr-success-500: #49b665;
+
+  --clr-warn-100: #fff3cc;
+  --clr-warn-200: #ffe799;
+  --clr-warn-500: #ffc400;
+
+  --clr-error-100: #fdd1cc;
+  --clr-error-500: #f31700;
+
+  --clr-font: var(--clr-black);
+
+  --clr-background: #fafafa;
+
+  --clr-filter-keyword-background: var(--clr-white);
+  --clr-dropdown-background: var(--clr-white);
+
+  --clr-nav-font: var(--clr-gray-300);
+  --clr-nav-font-active: var(--clr-gray-100);
+  --clr-nav-toggle-background: var(--clr-gray-800);
+  --clr-nav-toggle-background-active: var(--clr-gray-700);
+  --clr-nav-background: var(--clr-gray-800);
+  --clr-nav-background-active: var(--clr-gray-700);
+  --clr-nav-accordion-active: var(--clr-gray-500);
+
+  --clr-dashboard-chart-primary: var(--clr-primary-500);
+  --clr-dashboard-chart-secondary: var(--clr-primary-300);
+  --clr-dashboard-chart-tertiary: var(--clr-primary-100);
+
+  --z-loading-component: 900;
+  --z-navigation-component: 999;
+  --z-modal-component: 1000;
+  --z-header-component: 2000;
+  --z-popup-component: 3000;
+  --z-image-modal-component: 4000;
+  --z-dialog-component: 9000;
+}

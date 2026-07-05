@@ -1,0 +1,87 @@
+dialog.custom-popup::backdrop {
+  background: #1f1f1f1f;
+}
+
+dialog.custom-popup {
+  /* custom */
+  background-color: var(--clr-white);
+
+  width: min(600px, calc(100% - 2rem));
+  z-index: var(--z-popup-component);
+
+  margin: auto;
+  animation: CustomDialogSlideInFromBottom 150ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+dialog.custom-popup.active {
+  animation: CustomDialogSlideInFromBottom 150ms cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+dialog.custom-popup.closing {
+  animation: CustomDialogSlideOutToBottom 150ms cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes CustomDialogSlideInFromBottom {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes CustomDialogSlideOutToBottom {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-popup,
+  .custom-popup.active,
+  .custom-popup.closing,
+  .custom-popup::backdrop {
+    animation: none;
+  }
+}
+
+.custom-popup-content {
+  padding: 2rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.custom-popup-content .popup-item {
+  min-width: 200px;
+  min-height: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.custom-popup-content .popup-item-content {
+  width: 100%;
+  min-height: 2.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.custom-popup-content .popup-actions {
+  display: flex;
+
+  /* justify-content: flex-end; */
+}
+
+.custom-popup-content .popup-button {
+  min-width: 150px;
+}

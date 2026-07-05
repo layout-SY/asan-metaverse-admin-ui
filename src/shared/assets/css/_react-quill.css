@@ -1,0 +1,133 @@
+.synthoria-text-editor {
+  width: 100%;
+}
+
+.synthoria-text-editor .quill {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.synthoria-text-editor .ql-container {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  font-family: inherit;
+}
+
+.synthoria-text-editor .ql-editor {
+  min-height: 17.5rem;
+  height: auto;
+  overflow-y: auto;
+}
+
+.synthoria-text-editor--readonly .ql-container {
+  border-top: 1px solid var(--clr-gray-100);
+}
+
+.synthoria-text-editor--readonly .ql-editor {
+  min-height: 0;
+  padding: 1rem;
+}
+
+/* toolbar (main) */
+.synthoria-text-editor .custom-toolbar.ql-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.875rem;
+  border-color: var(--clr-gray-100);
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--clr-white);
+}
+
+.synthoria-text-editor .custom-toolbar.ql-toolbar .ql-formats {
+  margin-right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.synthoria-text-editor .ql-snow.ql-toolbar button,
+.synthoria-text-editor .ql-snow .ql-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+}
+
+.synthoria-text-editor .ql-snow.ql-toolbar button:hover,
+.synthoria-text-editor .ql-snow .ql-toolbar button:hover,
+.synthoria-text-editor .ql-snow.ql-toolbar button:focus,
+.synthoria-text-editor .ql-snow .ql-toolbar button:focus {
+  background: var(--clr-gray-50);
+}
+
+.synthoria-text-editor .ql-snow .ql-picker {
+  color: var(--clr-gray-700);
+}
+
+.synthoria-text-editor .ql-snow .ql-picker-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+}
+
+.synthoria-text-editor .ql-snow .ql-picker-label:hover,
+.synthoria-text-editor .ql-snow .ql-picker-label:focus {
+  color: var(--clr-primary-500);
+  background: var(--clr-gray-50);
+}
+
+.synthoria-text-editor .ql-snow .ql-picker.ql-expanded .ql-picker-options {
+  border-color: var(--clr-gray-100);
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.08);
+}
+
+.synthoria-text-editor .ql-snow .ql-picker-options .ql-picker-item {
+  color: var(--clr-gray-700);
+}
+
+.synthoria-text-editor .ql-snow .ql-picker-options .ql-picker-item:hover,
+.synthoria-text-editor .ql-snow .ql-picker-options .ql-picker-item:focus {
+  color: var(--clr-primary-500);
+}
+
+.synthoria-text-editor .ql-snow .ql-picker.ql-size {
+  width: 6.25rem;
+}
+
+.synthoria-text-editor .ql-snow .ql-picker.ql-size .ql-picker-label svg {
+  width: 1rem !important;
+  margin: 0 !important;
+  transform: translate(0, -50%) !important;
+}
+
+/* ql-size font sizes */
+.ql-size-small,
+.ql-size span[data-value="small"]::before {
+  font-size: 0.875m !important;
+}
+
+.ql-size-medium,
+.ql-size span[data-value="medium"]::before {
+  font-size: 1rem !important;
+}
+
+.ql-size-large,
+.ql-size span[data-value="large"]::before {
+  font-size: 1.5rem !important;
+}
+
+.ql-size-huge,
+.ql-size span[data-value="huge"]::before {
+  font-size: 2rem !important;
+}
+
+.synthoria-text-editor .ql-snow .ql-picker.ql-align {
+  width: 32px;
+}

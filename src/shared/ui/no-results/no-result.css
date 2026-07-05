@@ -1,0 +1,17 @@
+.no-results {
+  width: 100%;
+  height: 200px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+
+  color: var(--clr-gray-300);
+
+  & svg {
+    width: 3rem;
+    height: 3rem;
+  }
+}
