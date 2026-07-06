@@ -1,7 +1,7 @@
 import "./navigation.css";
 import "./navigation.responsive.css";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { useNavigationStore } from "~/widgets/side-navigation/model/navigation.store";
@@ -14,39 +14,22 @@ import chevronLeftIcon from "~/shared/assets/icons/chevron-left.icon";
 import chevronRightIcon from "~/shared/assets/icons/chevron-right.icon";
 import keyboardArrowDownIcon from "~/shared/assets/icons/keyboard-arrow-down.icon";
 
-import { hasAdminRole } from "~/entities/admin-settings/model/admin-role.util";
-import { ADMIN_ROLE_TYPE_CODES } from "~/entities/admin-settings/model/admin.enum";
-
-import { _navigation1 } from "./_navigation1";
-import { _navigation2 } from "./_navigation2";
-import { _navigation3 } from "./_navigation3";
-import { _navigation4 } from "./_navigation4";
+import { buildNavigationItems } from "~/widgets/side-navigation/lib/build-navigation-items";
 
 const Navigation = () => {
   const location = useLocation();
   const { mui } = useLanguage();
   const user = useUserStore((state) => state.user);
 
-  const navigationItems = useMemo(() => {
-    const _items = [_navigation1, _navigation2, _navigation3];
-    if (hasAdminRole(user?.roles, ADMIN_ROLE_TYPE_CODES.SUPER_ADMIN)) {
-      _items.push(_navigation4);
-    }
-
-    return _items;
-  }, [user]);
+  const navigationItems = useMemo(() => buildNavigationItems(user?.roles), [user]);
 
   const [selectedLinks, setSelectedLinks] = useState(new Set());
 
   const isOpen = useNavigationStore((state) => state.isOpen);
   const toggleNavigation = useNavigationStore((state) => state.toggle);
 
-  useEffect(() => {}, []);
-
   const handleOpen = (path: string) => {
-    const _newSet = new Set();
-    _newSet.add(path);
-    setSelectedLinks(_newSet);
+    setSelectedLinks(new Set([path]));
   };
 
   const handleSelect = (path: string) => {
