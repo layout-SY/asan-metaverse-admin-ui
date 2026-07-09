@@ -1,7 +1,6 @@
 import axios from "axios";
 import { type CustomAxiosRequestConfig } from "~/shared/api/axios.interface";
 import { LOCAL_STORAGE_ACCESS_TOKEN_KEY } from "~/shared/config/constants";
-import { useLanguageStore } from "~/shared/lib/language.store";
 import { CustomException } from "~/shared/lib/exceptions/custom.exception";
 import { toApiError } from "~/shared/api/common/api-result";
 import { toServerResponse } from "~/shared/api/common/api-result/server-response";
@@ -30,13 +29,10 @@ axiosInstance.interceptors.response.use(
       const { data, status } = err.response;
       const apiError = toApiError(toServerResponse(data), { statusCode: status, message: err.message, cause: err });
       const rawMessage = apiError.message;
-      const mui = useLanguageStore.getState().mui;
       let message = rawMessage;
 
       if (rawMessage.includes("Validation failed")) {
-        message = mui["_msg_error_required_missing"] ?? rawMessage;
-      } else if (mui[`_api_err_${rawMessage}`]) {
-        message = mui[`_api_err_${rawMessage}`];
+        message = "필수 입력 값을 입력해주세요.";
       }
 
       throw new CustomException({

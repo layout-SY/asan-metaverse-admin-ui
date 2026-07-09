@@ -8,7 +8,6 @@ import { type PaginationDto } from "~/shared/api/common/dto";
 import { type GetUserListDto, type GetUsersResponseDto } from "~/entities/users/api/users.dto";
 
 import { useDialog } from "~/shared/ui/dialog";
-import useLanguage from "~/shared/lib/hooks/use-language";
 
 // import usePubSub from "~/shared/lib/pub-sub";
 // import { PubSubEvents } from "~/shared/lib/pub-sub/events";
@@ -54,19 +53,18 @@ const _initPaginationState = {
 const SelectUsersPopup = () => {
   const { execute } = useApi();
   const Dialog = useDialog();
-  const { mui } = useLanguage();
   // const { pubsub } = usePubSub();
 
   const [callback, setCallback] = useState<((userIds: number[], users: Map<number, GetUsersResponseDto | null>) => void) | null>(null);
 
   const _searchByItems = useMemo(
     () => [
-      { label: mui["_all"], value: undefined },
-      { label: mui["_user_id"], value: SEARCH_BY_TYPES.USER_ID },
-      { label: mui["_user_main_character_name"], value: SEARCH_BY_TYPES.USER_MAIN_CHARACTER_NAME },
-      { label: mui["_user_email"], value: SEARCH_BY_TYPES.USER_EMAIL },
+      { label: "전체", value: undefined },
+      { label: "회원 ID", value: SEARCH_BY_TYPES.USER_ID },
+      { label: "캐릭터 이름", value: SEARCH_BY_TYPES.USER_MAIN_CHARACTER_NAME },
+      { label: "이메일", value: SEARCH_BY_TYPES.USER_EMAIL },
     ],
-    [mui],
+    [],
   );
 
   const [initSelectedData, setInitSelectedData] = useState<Set<number>>(new Set());
@@ -219,7 +217,7 @@ const SelectUsersPopup = () => {
     <Popup id="select-users-popup" open={isOpen} close={_handleClose}>
       {isLoading && <Loading />}
       <div className="custom-popup-content">
-        <h1>{mui["_select_users"]}</h1>
+        <h1>{"사용자 선택"}</h1>
 
         <hr />
 
@@ -261,13 +259,13 @@ const SelectUsersPopup = () => {
         <ul className="grid-table user-list">
           <li className="grid-table-header">
             <div className="col-user-id">
-              <span className="ellipsis">{mui["_user_id"]}</span>
+              <span className="ellipsis">{"회원 ID"}</span>
             </div>
             <div className="col-user-main-character-name">
-              <span className="ellipsis">{mui["_user_main_character_name"]}</span>
+              <span className="ellipsis">{"캐릭터 이름"}</span>
             </div>
             <div className="col-user-email">
-              <span className="ellipsis">{mui["_user_email"]}</span>
+              <span className="ellipsis">{"이메일"}</span>
             </div>
           </li>
           {fetchedData?.map((x, i: number) => (
@@ -294,12 +292,12 @@ const SelectUsersPopup = () => {
         <form className="popup-actions" onSubmit={handleSubmit}>
           <div className="item-container" data-size="1">
             <Button type="button" className="outline" title="Cancel" onClick={_handleClose}>
-              <span className="ellipsis">{mui["_cancel"]}</span>
+              <span className="ellipsis">{"취소"}</span>
             </Button>
           </div>
           <div className="item-container" data-size="1">
             <Button type="submit" className="primary" title="Confirm" disabled={!isDirty}>
-              <span className="ellipsis">{mui["_select"]}</span>
+              <span className="ellipsis">{"선택"}</span>
             </Button>
           </div>
         </form>

@@ -5,7 +5,6 @@ import { useAuthStore } from "~/features/auth/model/auth.store";
 
 import useAuth from "~/features/auth/use-auth";
 
-import languageIcon from "~/shared/assets/icons/language.icon";
 import logoutIcon from "~/shared/assets/icons/logout.icon";
 
 const Header = () => {
@@ -26,11 +25,6 @@ const Header = () => {
       </button>
       <div id="header-right">
         <ul className="header-list">
-          <li className="header-list-item">
-            <button type="button" className="header-button">
-              {languageIcon}
-            </button>
-          </li>
           {isAuthenticated && (
             <li className="header-list-item">
               <button type="button" className="header-button" onClick={handleLogout}>

@@ -1,4 +1,3 @@
-import useLanguage from "~/shared/lib/hooks/use-language";
 import "./TableSortFilter.css";
 
 import keyboardArrowDownIcon from "~/shared/assets/icons/keyboard-arrow-down.icon";
@@ -19,7 +18,6 @@ interface TableSortFilterProps {
 }
 
 export const TableSortFilter = ({ title, sortItems = [], currentSort, onSortChange, onReset }: TableSortFilterProps) => {
-  const { mui } = useLanguage();
 
   return (
     <div className="table-sort-filter">
@@ -41,7 +39,7 @@ export const TableSortFilter = ({ title, sortItems = [], currentSort, onSortChan
       </div>
       {sortItems.length > 0 && (
         <div className="table-sort-filter__sort">
-          <span className="table-sort-filter__sort-label">{mui["_dao_sort_label"]}:</span>
+          <span className="table-sort-filter__sort-label">{"정렬"}:</span>
           <div className="table-sort-filter__sort-select-wrap">
             <select className="table-sort-filter__sort-select" value={currentSort ?? ""} onChange={(e) => onSortChange?.(e.target.value || undefined)}>
               {sortItems.map((item) => (

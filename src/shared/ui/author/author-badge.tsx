@@ -1,4 +1,3 @@
-import useLanguage from "~/shared/lib/hooks/use-language";
 import { getAuthorAvatarColorByAuthorId } from "~/shared/lib/utils/selectColor";
 import "./author-badge.css";
 
@@ -16,14 +15,13 @@ const joinClassName = (...tokens: Array<string | undefined>) => {
 };
 
 export const AuthorBadge = ({ author, className, nameClassName, showId = false }: AuthorBadgeProps) => {
-  const { mui } = useLanguage();
 
   if (!author?.name) {
-    return <span className={joinClassName("author-badge__name", nameClassName)}>{mui["_dao_author_anonymous"]}</span>;
+    return <span className={joinClassName("author-badge__name", nameClassName)}>{"이름 없음"}</span>;
   }
 
   if (!author.id) {
-    return <p className={joinClassName("author-badge__name", nameClassName)}>{mui["_dao_author_not_found"]}</p>;
+    return <p className={joinClassName("author-badge__name", nameClassName)}>{"미존재 계정"}</p>;
   }
 
   const { bg, text } = getAuthorAvatarColorByAuthorId(author.id);
@@ -42,7 +40,7 @@ export const AuthorBadge = ({ author, className, nameClassName, showId = false }
           </span>
         </>
       ) : (
-        <span className={joinClassName("author-badge__name", nameClassName)}>{mui["_dao_author_anonymous"]}</span>
+        <span className={joinClassName("author-badge__name", nameClassName)}>{"이름 없음"}</span>
       )}
     </div>
   );

@@ -1,6 +1,5 @@
-export const LOCAL_STORAGE_ACCESS_TOKEN_KEY = "synthoria-admin-access-token";
-export const LOCAL_STORAGE_REFRESH_TOKEN_KEY = "synthoria-admin-refresh-token";
-export const LOCAL_STORAGE_LANGUAGE_KEY = "synthoria-language";
+export const LOCAL_STORAGE_ACCESS_TOKEN_KEY = "admin-access-token";
+export const LOCAL_STORAGE_REFRESH_TOKEN_KEY = "admin-refresh-token";
 
 export const SECOND_IN_MS = 1000;
 export const MINUTE_IN_MS = SECOND_IN_MS * 60;

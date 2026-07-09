@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 
 import useApi from "~/shared/lib/hooks/use-api";
-import useLanguage from "~/shared/lib/hooks/use-language";
 
 import type { UploadApiFunction } from "../types";
 import { useDialog } from "~/shared/ui/dialog";
@@ -23,14 +22,13 @@ const DEFAULT_ACCEPT: string[] = ["image/jpeg", "image/png"];
 export function useImageUpload({ uploadApi, accept = DEFAULT_ACCEPT, scope = SCOPE.WEB }: UseImageUploadOptions): UseImageUploadReturn {
   const { execute } = useApi();
   const Dialog = useDialog();
-  const { mui } = useLanguage();
 
   const [isUploading, setIsUploading] = useState(false);
 
   const upload = useCallback(
     async (file: File): Promise<string | undefined> => {
       if (!accept.includes(file.type)) {
-        Dialog.alert({ content: <p>{mui["_msg_error_image_file_type_invalid"]}</p> });
+        Dialog.alert({ content: <p>{"이미지 첨부는 JPG, PNG만 가능합니다."}</p> });
         return undefined;
       }
 
@@ -46,7 +44,7 @@ export function useImageUpload({ uploadApi, accept = DEFAULT_ACCEPT, scope = SCO
         setIsUploading(false);
       }
     },
-    [accept, scope, uploadApi, execute, Dialog, mui],
+    [accept, scope, uploadApi, execute, Dialog],
   );
 
   return { upload, isUploading };

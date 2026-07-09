@@ -2,12 +2,10 @@ import { useEffect, useRef, useCallback, useState } from "react";
 
 import { useDialogStore, DIALOG_TYPES } from "./dialog.store";
 
-import useLanguage from "~/shared/lib/hooks/use-language";
 
 import Button from "~/shared/ui/button/button";
 
 export const Dialog = () => {
-  const { mui } = useLanguage();
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const animationEndHandlerRef = useRef<((event: AnimationEvent) => void) | null>(null);
@@ -101,16 +99,16 @@ export const Dialog = () => {
       <div className="footer">
         {dialogType === DIALOG_TYPES.ALERT && (
           <Button type="button" className="primary" onClick={() => startClosing(true)}>
-            {mui["_confirm"]}
+            {"확인"}
           </Button>
         )}
         {dialogType === DIALOG_TYPES.CONFIRM && (
           <>
             <Button type="button" className="cancel" onClick={() => startClosing(false)}>
-              {mui["_cancel"]}
+              {"취소"}
             </Button>
             <Button type="button" className="primary" onClick={() => startClosing(true)}>
-              {mui["_confirm"]}
+              {"확인"}
             </Button>
           </>
         )}

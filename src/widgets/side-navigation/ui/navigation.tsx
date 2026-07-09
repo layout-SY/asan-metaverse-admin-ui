@@ -7,7 +7,6 @@ import { Link, useLocation } from "react-router-dom";
 import { useNavigationStore } from "~/widgets/side-navigation/model/navigation.store";
 import { useUserStore } from "~/entities/users/model/user.store";
 
-import useLanguage from "~/shared/lib/hooks/use-language";
 
 import blankIcon from "~/shared/assets/icons/blank.icon";
 import chevronLeftIcon from "~/shared/assets/icons/chevron-left.icon";
@@ -18,7 +17,6 @@ import { buildNavigationItems } from "~/widgets/side-navigation/lib/build-naviga
 
 const Navigation = () => {
   const location = useLocation();
-  const { mui } = useLanguage();
   const user = useUserStore((state) => state.user);
 
   const navigationItems = useMemo(() => buildNavigationItems(user?.roles), [user]);
@@ -64,13 +62,13 @@ const Navigation = () => {
                 <div className="nav-item-inner">
                   <Link to={x.path} data-active={location.pathname.startsWith(x.path)} onClick={() => handleOpen(x.path)}>
                     <div className="icon">{x.icon}</div>
-                    <span className="ellipsis">{mui[x.label as keyof typeof mui]}</span>
+                    <span className="ellipsis">{x.label}</span>
                   </Link>
                   {x.sublinks.length > 0 &&
                     x.sublinks.map((y, j) => (
                       <Link key={y.path || j} to={y.path} className="nav-sublist-item" data-active={location.pathname === y.path}>
                         <div className="icon">{blankIcon}</div>
-                        <span className="ellipsis">{mui[y.label as keyof typeof mui]}</span>
+                        <span className="ellipsis">{y.label}</span>
                       </Link>
                     ))}
                 </div>

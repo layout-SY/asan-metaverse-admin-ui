@@ -3,13 +3,13 @@ import settingsIcon from "~/shared/assets/icons/settings.icon";
 export const _navigation4 = [
   {
     icon: settingsIcon,
-    label: "_menu_admin_settings",
+    label: "관리자 설정",
     path: "/admin-settings",
     sublinks: [
-      { label: "_submenu_admin_management", path: "/admin-settings/admins" },
-      { label: "_submenu_admin_audit_logs", path: "/admin-settings/audit" },
-      { label: "_submenu_admin_policy_management", path: "/admin-settings/policies" },
-      { label: "_submenu_admin_maintenance", path: "/admin-settings/maintenance" },
+      { label: "관리자 관리", path: "/admin-settings/admins" },
+      { label: "관리자 활동 내역", path: "/admin-settings/audit" },
+      { label: "관리자 권한 관리", path: "/admin-settings/policies" },
+      { label: "점검 기능", path: "/admin-settings/maintenance" },
     ],
   },
 ];

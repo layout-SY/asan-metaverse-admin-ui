@@ -2,7 +2,6 @@ import "./image-upload.css";
 
 import { useEffect, useRef, useState } from "react";
 
-import useLanguage from "~/shared/lib/hooks/use-language";
 
 import { useDialog } from "~/shared/ui/dialog";
 
@@ -14,7 +13,6 @@ import type { PubSubEvents } from "~/shared/lib/pub-sub/events";
 
 const ImageUploadPopup = () => {
   const Dialog = useDialog();
-  const { mui } = useLanguage();
   const { pubsub } = usePubSub();
 
   const imageUploadInputRef = useRef<HTMLInputElement | null>(null);
@@ -61,7 +59,7 @@ const ImageUploadPopup = () => {
 
     if (!["image/jpg", "image/jpeg", "image/png"].includes(file.type)) {
       e.target.value = "";
-      Dialog.alert({ content: <p>{mui["_msg_error_image_file_type_invalid"]}</p> });
+      Dialog.alert({ content: <p>{"이미지 첨부는 JPG, PNG만 가능합니다."}</p> });
       return;
     }
 
@@ -74,7 +72,7 @@ const ImageUploadPopup = () => {
       <input type="file" style={{ display: "none" }} ref={imageUploadInputRef} accept="image/jpg, image/jpeg, image/png" onChange={(e) => handleFile(e)} />
 
       <div id="image-upload-popup" className="custom-popup-content">
-        <h1>{mui["_image_upload"]}</h1>
+        <h1>{"이미지 업로드"}</h1>
 
         <hr />
 

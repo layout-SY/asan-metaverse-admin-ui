@@ -1,7 +1,5 @@
 import "./status-badge.css";
 
-import useLanguage from "~/shared/lib/hooks/use-language";
-
 export type StatusBadgeColor = "positive" | "neutral" | "warning" | "danger" | "info" | "deleted";
 
 const joinClassName = (...tokens: Array<string | undefined>) => {
@@ -53,8 +51,6 @@ type StatusBadgeProps = {
 };
 
 export const StatusBadge = ({ status, className, label, variant = "default" }: StatusBadgeProps) => {
-  const { mui } = useLanguage();
-
   if (!status) {
     return <span className={joinClassName("status-badge", className)}>-</span>;
   }
@@ -68,7 +64,7 @@ export const StatusBadge = ({ status, className, label, variant = "default" }: S
       data-status={normalizedStatus}
       data-color={resolveDefaultColor(normalizedStatus)}
     >
-      {mui[label as keyof typeof mui]}
+      {label}
     </span>
   );
 };

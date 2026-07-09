@@ -4,7 +4,6 @@ import axios from "axios";
 import type { ApiError, ApiResult } from "~/shared/api/common/api-result";
 
 import { useDialog } from "~/shared/ui/dialog";
-import useLanguage from "~/shared/lib/hooks/use-language";
 
 type ApiCallOptions<T> = {
   onSuccess?: (data: T) => void;
@@ -38,7 +37,6 @@ const useApi = () => {
   const seqRef = useRef(0);
   const [isLoading, setIsLoading] = useState(false);
   const Dialog = useDialog();
-  const { mui } = useLanguage();
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -53,10 +51,9 @@ const useApi = () => {
     (error: unknown) => {
       const message = extractErrorMessage(error);
       if (message === null) return;
-      const translated = (mui as Record<string, string>)[`_api_err_${message}`];
-      Dialog.alert({ content: <p>{translated ?? message}</p> });
+      Dialog.alert({ content: <p>{message}</p> });
     },
-    [mui, Dialog],
+    [Dialog],
   );
 
   const handleFailure = useCallback(

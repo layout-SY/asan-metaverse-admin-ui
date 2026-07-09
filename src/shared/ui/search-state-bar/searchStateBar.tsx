@@ -7,7 +7,6 @@ import IconButton from "../icon-button/icon-button";
 import TextInput from "../text-input/text-input";
 import Button from "../button/button";
 import Dropdown from "../dropdown/dropdown";
-import useLanguage from "~/shared/lib/hooks/use-language";
 
 type SearchStateBarTab<TValue> = {
   label: string;
@@ -48,7 +47,6 @@ export const SearchStateBar = <TValue, _>({
   onClearKeyword,
   onSearchByChange,
 }: SearchStateBarProps<TValue>) => {
-  const { mui } = useLanguage();
 
   const hasSearchBy = !!searchByItems && searchByItems.length > 0;
 
@@ -79,7 +77,7 @@ export const SearchStateBar = <TValue, _>({
                   type={SEARCH_BY_DROPDOWN_TYPE}
                   index={searchByIndex ?? -1}
                   items={searchByItems!}
-                  placeholder={mui["_filter_by"]}
+                  placeholder={"검색 조건"}
                   onSelect={(_type: string, index: number) => onSearchByChange?.(index)}
                 />
               </div>
@@ -100,7 +98,7 @@ export const SearchStateBar = <TValue, _>({
             <div className="proposal-search-state-bar__filter-actions">
               <Button type="button" className="primary" onClick={onCreateClick}>
                 {addIcon}
-                <span>{mui["_dao_action_register"]}</span>
+                <span>{"등록"}</span>
               </Button>
             </div>
           )}
