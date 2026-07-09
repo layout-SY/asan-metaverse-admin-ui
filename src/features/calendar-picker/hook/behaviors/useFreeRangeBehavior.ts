@@ -10,14 +10,14 @@
  *
  * 의존:
  *  - ./useCalendarBehavior (prim)
- *  - ../../utils/date-range (selectFreeRange)
- *  - ../../types
+ *  - ../../lib/date-range (selectFreeRange)
+ *  - ../types
  */
 
 import { useCallback } from "react";
 
-import type { CalendarBehaviors, DateRange } from "../../types";
-import { selectFreeRange } from "../../utils/date-range";
+import type { CalendarBehaviors, DateRange } from "../../model/types";
+import { selectFreeRange } from "../../lib/date-range";
 
 import { useCalendarBehavior } from "./useCalendarBehavior";
 

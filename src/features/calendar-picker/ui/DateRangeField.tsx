@@ -7,8 +7,8 @@
  * - pubsub 채널/이벤트 이름은 알지 못하며, useCalendarPicker(L4)를 통해 캡슐화된다.
  *
  * 의존:
- *  - ./hook/useCalendarPicker (L4)
- *  - ./types (DateRange, CalendarBehaviors)
+ *  - ../hook/useCalendarPicker (L4)
+ *  - ../model/types (DateRange, CalendarBehaviors)
  *  - ../text-input, ../icon-button
  *  - ~/shared/assets/icons/edit-calendar.icon
  *  - ~/shared/lib/utils/date.util (formatDateToLocalTimezone)
@@ -26,8 +26,8 @@ import IconButton from "~/shared/ui/icon-button/icon-button";
 import TextInput from "~/shared/ui/text-input/text-input";
 import { formatDateToLocalTimezone } from "~/shared/lib/utils/date.util";
 
-import { useCalendarPicker } from "./hook/useCalendarPicker";
-import { type CalendarBehaviors, type DateRange } from "./types";
+import { useCalendarPicker } from "../hook/useCalendarPicker";
+import { type CalendarBehaviors, type DateRange } from "../model/types";
 
 import "./DateRangeField.css";
 

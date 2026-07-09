@@ -9,10 +9,6 @@ declare module "~/shared/lib/pub-sub/events" {
     "open-calendar-picker": {
       startDate?: string;
       endDate?: string;
-      /**
-       * 호출자가 날짜 선택 정책을 주입하는 슬롯.
-       * calendar-picker 는 정책의 내부를 모르며 behaviors.onSelectDate 호출만 수행한다.
-       */
       behaviors: CalendarBehaviors;
       callback: (event: { startDate: string; endDate: string }) => void;
     };

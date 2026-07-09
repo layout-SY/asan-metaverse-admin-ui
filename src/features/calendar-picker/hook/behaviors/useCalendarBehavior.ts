@@ -13,12 +13,12 @@
  *  - disablePast → isDateDisabled 변환 (단일 횡단 제약).
  *  - initialRange / controls / onControlsChange / onSelectDate 를 안정적으로 묶어 반환.
  *
- * 의존: ../../types
+ * 의존: ../types
  */
 
 import { useMemo } from "react";
 
-import type { CalendarBehaviors, ControlParams, ControlSpec, DateRange } from "../../types";
+import type { CalendarBehaviors, ControlParams, ControlSpec, DateRange } from "../../model/types";
 
 export type CalendarConstraints = {
   disablePast?: boolean;

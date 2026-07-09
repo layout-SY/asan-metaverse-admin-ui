@@ -2,8 +2,6 @@ import "./calendar-picker.css";
 
 import { useEffect, useState } from "react";
 
-import useLanguage from "~/shared/lib/hooks/use-language";
-
 import usePubSub from "~/shared/lib/pub-sub";
 import { type PubSubEvents } from "~/shared/lib/pub-sub/events";
 
@@ -13,30 +11,17 @@ import chevronRightIcon from "~/shared/assets/icons/chevron-right.icon";
 import Popup from "~/shared/ui/popup/popup";
 import Button from "~/shared/ui/button/button";
 
-import { SELECT_TYPE, useDateRangeState } from "./hook/useDateRangeState";
-import type { CalendarBehaviors, CalendarSelectType, ControlParams, ControlSpec, DateRange } from "./types";
-import { getNormalizedDateValue } from "./utils/date-range";
+import { SELECT_TYPE, useDateRangeState } from "../hook/useDateRangeState";
+import type { CalendarBehaviors, CalendarSelectType, ControlParams, DateRange } from "../model/types";
+import { getNormalizedDateValue } from "../lib/date-range";
+import { buildCalendarCells } from "../lib/calendar-cells";
+import ControlField from "./ControlField";
+import { days, monthNames } from "./constants/date";
 
 type CalendarPickerCallback = PubSubEvents["open-calendar-picker"]["callback"];
 
 const CalendarPicker = () => {
-  const { mui } = useLanguage();
   const { pubsub } = usePubSub();
-
-  const monthNames = [
-    mui["_calendar_january"],
-    mui["_calendar_february"],
-    mui["_calendar_march"],
-    mui["_calendar_april"],
-    mui["_calendar_may"],
-    mui["_calendar_june"],
-    mui["_calendar_july"],
-    mui["_calendar_august"],
-    mui["_calendar_september"],
-    mui["_calendar_october"],
-    mui["_calendar_november"],
-    mui["_calendar_december"],
-  ];
 
   const [callback, setCallback] = useState<CalendarPickerCallback | null>(null);
   const [behaviors, setBehaviors] = useState<CalendarBehaviors | undefined>(undefined);
@@ -179,15 +164,6 @@ const CalendarPicker = () => {
   };
 
   const renderWeekDays = () => {
-    const days = [
-      mui["_calendar_sunday"],
-      mui["_calendar_monday"],
-      mui["_calendar_tuesday"],
-      mui["_calendar_wednesday"],
-      mui["_calendar_thursday"],
-      mui["_calendar_friday"],
-      mui["_calendar_saturday"],
-    ];
     return (
       <div className="calendar-weekdays">
         {days.map((d) => (
@@ -198,77 +174,50 @@ const CalendarPicker = () => {
   };
 
   const renderCells = () => {
-    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-    const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-    const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+    const cells = buildCalendarCells(currentYear, currentMonth, formState.startDate, formState.endDate, new Date(), behaviors?.isDateDisabled);
 
-    const start = formState.startDate ? new Date(formState.startDate).setHours(0, 0, 0, 0) : null;
-    const end = formState.endDate ? new Date(formState.endDate).setHours(0, 0, 0, 0) : null;
+    return (
+      <div className="calendar-grid">
+        {cells.map((cell, i) => {
+          let className = "calendar-cell";
+          if (cell.isToday) className += " calendar-today";
+          if (cell.isStart) className += " calendar-start";
+          if (cell.isEnd) className += " calendar-end";
+          if (cell.isInRange) className += " calendar-in-range";
 
-    const today = new Date().setHours(0, 0, 0, 0);
-
-    const cells = [];
-
-    for (let i = 0; i < totalCells; i++) {
-      const day = i - firstDay + 1;
-
-      const date = new Date(currentYear, currentMonth, day);
-      const time = date.setHours(0, 0, 0, 0);
-
-      let className = "calendar-cell";
-      const isInMonth = day > 0 && day <= daysInMonth;
-
-      if (time === today && isInMonth) {
-        className += " calendar-today";
-      }
-
-      if (isInMonth && start && time === start) {
-        className += " calendar-start";
-      }
-
-      if (isInMonth && end && time === end) {
-        className += " calendar-end";
-      }
-
-      if (isInMonth && start && end && time > start && time < end) {
-        className += " calendar-in-range";
-      }
-
-      const isDisabledByBehavior = isInMonth && behaviors?.isDateDisabled ? behaviors.isDateDisabled(date) : false;
-
-      cells.push(
-        <button
-          type="button"
-          key={i}
-          className={className}
-          onClick={() => isInMonth && !isDisabledByBehavior && handleDateClick(day)}
-          disabled={!isInMonth || isDisabledByBehavior}
-        >
-          {isInMonth ? day : ""}
-        </button>,
-      );
-    }
-
-    return <div className="calendar-grid">{cells}</div>;
+          return (
+            <button
+              type="button"
+              key={i}
+              className={className}
+              onClick={() => cell.isInMonth && !cell.isDisabled && handleDateClick(cell.day)}
+              disabled={!cell.isInMonth || cell.isDisabled}
+            >
+              {cell.isInMonth ? cell.day : ""}
+            </button>
+          );
+        })}
+      </div>
+    );
   };
 
   return (
     <Popup open={isOpen} close={_handleClose}>
       <div id="calendar-picker" className="custom-popup-content">
-        <h1>{mui["_calendar_select_date"]}</h1>
+        <h1>{"날짜 선택"}</h1>
 
         <hr />
 
         <header className="sub-header">
           <button type="button" className={currentSelectType === SELECT_TYPE.START_DATE ? "active" : ""} onClick={() => setSelectType(SELECT_TYPE.START_DATE)}>
-            {formState.startDate || mui["_start_at"]}
+            {formState.startDate || "시작일"}
           </button>
           {
             <>
               <span>~</span>
 
               <button type="button" className={currentSelectType === SELECT_TYPE.END_DATE ? "active" : ""} onClick={() => setSelectType(SELECT_TYPE.END_DATE)}>
-                {formState.endDate || mui["_end_at"]}
+                {formState.endDate || "종료일"}
               </button>
             </>
           }
@@ -284,7 +233,7 @@ const CalendarPicker = () => {
             <div className="">
               <span className="calendar-year">
                 {currentYear}
-                {mui["_year"]}
+                {"년"}
               </span>
               <span className="calendar-month">{monthNames[currentMonth]}</span>
             </div>
@@ -294,7 +243,7 @@ const CalendarPicker = () => {
           </div>
           <div className="button-item">
             <Button type="button" className="outline" title="Cancel" onClick={goToToday}>
-              <span className="ellipsis">{mui["_calendar_today"]}</span>
+              <span className="ellipsis">{"오늘"}</span>
             </Button>
           </div>
         </header>
@@ -309,12 +258,12 @@ const CalendarPicker = () => {
         <div className="popup-actions">
           <div className="popup-button">
             <Button type="button" className="outline" title="Cancel" onClick={_handleClose}>
-              <span className="ellipsis">{mui["_cancel"]}</span>
+              <span className="ellipsis">{"취소"}</span>
             </Button>
           </div>
           <div className="popup-button">
             <Button type="submit" className="primary" title="Confirm" onClick={handleConfirm}>
-              <span className="ellipsis">{mui["_select"]}</span>
+              <span className="ellipsis">{"선택"}</span>
             </Button>
           </div>
         </div>
@@ -324,48 +273,3 @@ const CalendarPicker = () => {
 };
 
 export default CalendarPicker;
-
-type ControlFieldProps = {
-  spec: ControlSpec;
-  value: number;
-  onChange: (next: number) => void;
-};
-
-const ControlField = ({ spec, value, onChange }: ControlFieldProps) => {
-  if (spec.kind === "preset-chips") {
-    const presets = spec.presets ?? [];
-    return (
-      <div className="calendar-control-field">
-        <span className="calendar-control-label">{spec.label}</span>
-        <div className="calendar-control-chips">
-          {presets.map((preset) => (
-            <button key={preset} type="button" className={`calendar-control-chip${value === preset ? " active" : ""}`} onClick={() => onChange(preset)}>
-              {preset}
-            </button>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (spec.kind === "number") {
-    return (
-      <div className="calendar-control-field">
-        <span className="calendar-control-label">{spec.label}</span>
-        <input
-          type="number"
-          className="calendar-control-number"
-          value={value}
-          min={spec.min}
-          max={spec.max}
-          onChange={(e) => {
-            const n = Number(e.currentTarget.value);
-            if (!Number.isNaN(n)) onChange(n);
-          }}
-        />
-      </div>
-    );
-  }
-
-  return null;
-};

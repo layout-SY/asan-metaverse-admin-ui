@@ -8,7 +8,7 @@
 
 import { getDateAndTimeFromDateWithDayOffset } from "~/shared/lib/utils/date.util";
 
-import type { DateRange } from "../types";
+import type { DateRange } from "../model/types";
 
 export type FreeRangeSelectType = "start" | "end";
 

@@ -19,14 +19,14 @@
  *
  * 의존:
  *  - ./useCalendarBehavior (prim)
- *  - ../../utils/date-range (selectWeekFromClick)
- *  - ../../types
+ *  - ../../lib/date-range (selectWeekFromClick)
+ *  - ../types
  */
 
 import { useCallback, useMemo, useRef, useState } from "react";
 
-import type { CalendarBehaviors, ControlSpec, DateRange } from "../../types";
-import { selectWeekFromClick } from "../../utils/date-range";
+import type { CalendarBehaviors, ControlSpec, DateRange } from "../../model/types";
+import { selectWeekFromClick } from "../../lib/date-range";
 
 import { useCalendarBehavior } from "./useCalendarBehavior";
 

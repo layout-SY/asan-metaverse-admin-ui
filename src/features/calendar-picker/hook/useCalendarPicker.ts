@@ -6,12 +6,12 @@
  *
  * 의존:
  *  - ~/shared/lib/pub-sub (pubsub 채널)
- *  - ../types (DateRange, CalendarBehaviors)
+ *  - ./types (DateRange, CalendarBehaviors)
  */
 
 import usePubSub from "~/shared/lib/pub-sub";
 
-import type { CalendarBehaviors, DateRange } from "../types";
+import type { CalendarBehaviors, DateRange } from "../model/types";
 
 type Options = {
   initialRange?: Partial<DateRange>;
@@ -31,8 +31,6 @@ export const useCalendarPicker = (opts: Options) => {
     });
   };
 
-  // close는 컴포넌트가 handleConfirm 내부에서 자동 호출(Phase 1).
-  // 사용처가 강제 닫아야 하는 예외 상황에서만 사용.
   const close = () => pubsub.publish("close-calendar-picker");
 
   return { open, close };

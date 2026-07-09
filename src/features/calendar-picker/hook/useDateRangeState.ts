@@ -16,7 +16,7 @@
 
 import { useState } from "react";
 
-import type { DateRange } from "../types";
+import type { DateRange } from "../model/types";
 
 export const enum SELECT_TYPE {
   START_DATE,

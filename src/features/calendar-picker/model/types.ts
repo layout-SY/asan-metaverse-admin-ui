@@ -1,14 +1,3 @@
-/**
- * calendar-picker 공용 타입 정의 (Phase 2)
- *
- * - DateRange: "YYYY-MM-DD" 문자열 기반 시작/종료 범위.
- * - CalendarBehaviors: 호출자가 선택 정책을 주입할 수 있는 훅 인터페이스.
- *   Phase 2에서는 정의만 도입하고, 실제 사용은 fallback 경로(behaviors 미주입)가
- *   기존 동작을 그대로 보존하도록 설계되어 있다.
- *
- * 의존: 없음 (순수 타입 모듈)
- */
-
 export type DateRange = {
   startDate: string; // "YYYY-MM-DD"
   endDate: string;
@@ -45,12 +34,7 @@ export type ControlParams = Record<string, number>;
 
 export type CalendarBehaviors = {
   initialRange?: Partial<DateRange>;
-  onSelectDate: (
-    date: Date,
-    current: Partial<DateRange>,
-    selectType: CalendarSelectType,
-    params?: ControlParams,
-  ) => CalendarSelectResult;
+  onSelectDate: (date: Date, current: Partial<DateRange>, selectType: CalendarSelectType, params?: ControlParams) => CalendarSelectResult;
   isDateDisabled?: (date: Date) => boolean;
   isDateHighlighted?: (date: Date) => boolean;
   validate?: (range: Partial<DateRange>) => string | null;
